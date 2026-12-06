@@ -44,17 +44,21 @@ func register_location(location: String, proposal: Array) -> bool:
 		return false
 	var additions: Dictionary[Array, Record] = {}
 	var claims: Dictionary[Array, Claim] = {}
+	var proposed_instances: Dictionary[Marker, bool] = {}
 	for item: Variant in proposal:
 		if not _has_fields(item, ["location_id", "object_id", "instance", "type", "values"]):
 			return false
 		if not _valid_pair(item.location_id, item.object_id) or item.location_id != location:
 			return false
-		var key := [location, item.object_id]
-		if claims.has(key) or _has_live_claim(key):
-			return false
 		if typeof(item.instance) != TYPE_OBJECT or not is_instance_valid(item.instance) or not item.instance is Marker:
 			return false
 		var marker: Marker = item.instance
+		if proposed_instances.has(marker):
+			return false
+		proposed_instances[marker] = true
+		var key := [location, item.object_id]
+		if claims.has(key) or _has_live_claim(key):
+			return false
 		if marker.is_queued_for_deletion() or marker.object_id != item.object_id:
 			return false
 		if marker.current_ticket() != null:

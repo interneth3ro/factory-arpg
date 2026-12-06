@@ -61,9 +61,9 @@ The owner-run [F3 fixture](../tests/game/world_state_acceptance.gd) follows the 
 | F3 verification matrix rows | Fixture exercise |
 | --- | --- |
 | First registration and mutation, unload and rebind, scoped identity, stale binding | `_identity_and_lifetime` checks record and display values, reversed binding order, renamed nodes, stale tickets and independent scopes and registries. |
-| Conflicting registration | `_registration_conflicts` places an unseen entry beside each invalid entry in both orders and rechecks the previous snapshot and live ticket. |
+| Conflicting registration | `_registration_conflicts` checks duplicate scoped IDs on distinct markers and a repeated runtime instance alongside a valid unseen marker, in both proposal orders. It compares the full prior snapshot, checks for unpublished tickets and exercises the original binding. The registry tracks proposed instances only during validation. |
 | Representative round-trip, unsupported versions, malformed or conflicting snapshot | `_serialization` compares the exact data-only envelope, mutates caller-owned data and checks the complete old state after each rejection. |
-| Session isolation, player and arena independence | `_session_lifecycle` drives the entry and development button handlers, checks actual destruction, player/HUD identity, failure recovery and both teardown paths, then starts the arena directly. The existing contact, weapon feedback and pistol fixtures retain the combat assertions. |
+| Session isolation, player and arena independence | `_session_lifecycle` verifies the packed failure fixture by rebinding its marker under a valid scope. It drives the entry and development buttons, checks immediate scene destruction, player/HUD identity and recovery, and checks registry release after fixture references leave scope. `_standalone_arena` starts the arena independently. The existing contact, weapon feedback and pistol fixtures retain the combat assertions. |
 
 ### Standalone combat arena
 

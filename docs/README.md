@@ -23,7 +23,7 @@ The **permanent core game foundation** follows the completed combat foundation. 
 - [Implementation and acceptance](design/CORE_GAME_FOUNDATION_IMPLEMENTATION.md) sets the dependency order, evidence and owner runtime checks for each milestone. [Decision register](design/DECISION_LOG.md#core-foundation-decisions) · [Roadmap](DEVELOPMENT_ROADMAP.md#3-roadmap-at-a-glance)
 
 - F2 delivered the shared combat-capable player and context-owned HUDs in PR #34. [F2 specification and regression checks](design/FOUNDATION_F2_SHARED_PLAYER.md)
-- F3-A through F3-E define session-owned records, persistent identity, registration, serialization and a development marker. Implementation awaits separate authorization after the specification merges. [F3 world state, object identity and serialization contracts](design/FOUNDATION_F3_WORLD_STATE.md)
+- PR #35 approved the F3 contracts. The implementation branch adds the registry and development marker. Independent review, engine checks, owner acceptance and merge are pending. [F3 specification and verification matrix](design/FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](#f3-world-state-and-development-marker)
 
 Frozen specifications describe approved behavior and its rationale. They guide implementation and acceptance checks. Proposed approaches, provisional tuning, and deferred features are labeled separately. Keep the approved baseline intact when implementation behavior differs.
 
@@ -40,6 +40,30 @@ Run Project (F5 in the editor) opens the permanent entry. **Start Session** open
 The entry prepares each candidate session off-tree. The session validates its player and HUD references and instantiates the placeholder under `ActiveLocation`. A failed start frees the candidate and re-enables **Start Session**. After attachment, the session supplies empty combat targets and cover, binds its HUD to player health and style changes, and reads the initial values. The session camera follows the player. The backdrop sits behind the world and the session controls sit above the HUD. Ending frees the location and the session subtree, including its player, effects and HUD. [Entry lifecycle](../scenes/game/permanent_game_entry.gd) · [Session scene](../scenes/game/game_session_root.tscn) · [Session root](../scenes/game/game_session_root.gd)
 
 The session's `Player` and `ActiveLocation` are siblings. The same player scene supplies the body, FSMs, health, hit detection, projectiles, audio and world-space effects in both contexts. Primary attack, dodge and style presses reach combat after GUI input handling. The session HUD displays current and maximum HP, active and pending style, and death. [Shared player](../scenes/combat/shared_player.tscn)
+
+### F3 world state and development marker
+
+Each permanent session creates its registry during off-tree initialization. The placeholder coordinator explicitly proposes its authored marker before attachment. The registry validates the whole proposal, then publishes the typed records and bindings together and initializes the displays. A binding contains a weak instance reference and a fresh opaque ticket. Mutation and unbind require the matching scope, instance and ticket. Unload releases the binding and destroys the placeholder. End Session clears the records and releases the registry. A failed initial bind frees the candidate, and a failed recreation leaves the retained record available for another attempt. [Registry](../scenes/game/world_state/world_registry.gd) · [Placeholder coordinator](../scenes/game/f1_placeholder_location.gd) · [Session lifecycle](../scenes/game/game_session_root.gd)
+
+The registry indexes by a pair of separate strings. Authored IDs start with a lowercase ASCII letter and can contain lowercase letters, digits and underscores. The location ID `session` is reserved. The placeholder uses `f1_placeholder` and object ID `marker`. Its `development_counter` record accepts one integer field, `count`, from 0 through 999. The scene supplies 0 on first registration. Later bindings read the stored value. [Record contract](../scenes/game/world_state/world_record.gd) · [Counter rules](../scenes/game/world_state/counter_record.gd) · [Authored marker](../scenes/game/f1_placeholder_location.tscn)
+
+`encode()` returns a detached dictionary with integer `format_version` 1 and a `records` array covering loaded and unloaded locations. Each entry has `location_id`, `object_id`, `type`, integer `schema_version` (1 for the counter) and `values`. Entry order carries no meaning. `decode()` accepts replacement snapshots only in a fresh or fully unbound registry. It validates all entries into separate typed records before replacing the old set. Unknown fields, types, invalid values, duplicate identities or unsupported versions reject the whole snapshot. The contract operates in memory. [Serialization contract](design/FOUNDATION_F3_WORLD_STATE.md#f3-d--versioned-envelope-and-independently-versioned-typed-records)
+
+**Owner exercise in a Godot 4.7.2 debug build**
+
+1. Use **Start Session**. Observe **Count 0** on the world marker and **Record 0 · Bound** on the session HUD. Note the marker's runtime number. This number distinguishes instances during the exercise.
+2. Click **Increment Marker** twice. Expect **Count 2** and **Record 2**. Click **Unload Placeholder**. The location title, backdrop and marker disappear. The HUD still shows **Record 2 · Unloaded** and offers **Recreate Placeholder**.
+3. Move or select a style while unloaded. Recreate the placeholder. Expect the same player position, health and selected style, a different marker number, **Count 2** and **Record 2 · Bound**. Click **Increment Marker** again and expect 3. Check that button clicks never start combat and Space still dodges after a click.
+4. End the session, start again and verify 0. Repeat teardown while unloaded and start again. Exercise the permanent and standalone arena regressions in the approved F2 checklist. Record the tested commit, engine version, outcomes and exceptions. [F2 regression checks](design/FOUNDATION_F2_SHARED_PLAYER.md#verification-for-the-implementation-pr)
+
+The owner-run [F3 fixture](../tests/game/world_state_acceptance.gd) follows the existing `SceneTree` acceptance convention. From the project root, a separately authorized debug-engine run uses `godot --headless --path . --script res://tests/game/world_state_acceptance.gd`. Expect the summary `F3 world state acceptance: 0 failures`, exit code 0 and no script errors. The implementation pass used static checks only. F3 and the three existing combat fixtures await execution on the reviewed revision. New script UID generation and the engine's resource import and semantic checks also await an authorized run. [Metadata policy](GODOT_METADATA.md)
+
+| F3 verification matrix rows | Fixture exercise |
+| --- | --- |
+| First registration and mutation, unload and rebind, scoped identity, stale binding | `_identity_and_lifetime` checks record and display values, reversed binding order, renamed nodes, stale tickets and independent scopes and registries. |
+| Conflicting registration | `_registration_conflicts` places an unseen entry beside each invalid entry in both orders and rechecks the previous snapshot and live ticket. |
+| Representative round-trip, unsupported versions, malformed or conflicting snapshot | `_serialization` compares the exact data-only envelope, mutates caller-owned data and checks the complete old state after each rejection. |
+| Session isolation, player and arena independence | `_session_lifecycle` drives the entry and development button handlers, checks actual destruction, player/HUD identity, failure recovery and both teardown paths, then starts the arena directly. The existing contact, weapon feedback and pistol fixtures retain the combat assertions. |
 
 ### Standalone combat arena
 

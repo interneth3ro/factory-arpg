@@ -23,7 +23,8 @@ The **permanent core game foundation** follows the completed combat foundation. 
 - [Implementation and acceptance](design/CORE_GAME_FOUNDATION_IMPLEMENTATION.md) sets the dependency order, evidence and owner runtime checks for each milestone. [Decision register](design/DECISION_LOG.md#core-foundation-decisions) · [Roadmap](DEVELOPMENT_ROADMAP.md#3-roadmap-at-a-glance)
 
 - F2 delivered the shared combat-capable player and context-owned HUDs in PR #34. [F2 specification and regression checks](design/FOUNDATION_F2_SHARED_PLAYER.md)
-- PR #35 approved the F3 contracts. The implementation branch adds the registry and development marker. Owner manual playtesting passed. All four deterministic fixtures passed. [F3 specification and verification matrix](design/FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](#f3-world-state-and-development-marker)
+- PR #35 approved the F3 contracts. PR #36 merged the registry and development marker. Owner manual playtesting and all four deterministic fixtures passed on the reviewed feature-branch revisions. [F3 specification and verification matrix](design/FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](#f3-world-state-and-development-marker)
+- F4-A through F4-G are approved for the starting region, expandable home-base zone, interaction and safe travel. Implementation awaits separate owner authorization. [F4 specification and pending acceptance](design/FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md)
 
 Frozen specifications describe approved behavior and its rationale. They guide implementation and acceptance checks. Proposed approaches, provisional tuning, and deferred features are labeled separately. Keep the approved baseline intact when implementation behavior differs.
 

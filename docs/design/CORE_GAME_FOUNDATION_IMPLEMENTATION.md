@@ -12,7 +12,7 @@
 
 **CF30.** Permanent production begins with F1 after the completed combat foundation. Integrated factory gameplay follows F10, then a representative vertical slice and game expansion. This supersedes the earlier separate integrated-loop prototype prerequisite. [Development roadmap](../DEVELOPMENT_ROADMAP.md#3-roadmap-at-a-glance)
 
-The checks below apply to separately authorized implementation work. Engine execution, including headless tests, requires explicit owner authorization. F1 and F2 are accepted and merged in PRs #32 and #34. The F3 implementation branch follows the specification merged in PR #35 and has an owner-reported manual runtime acceptance PASS. The F3 and three combat fixtures also passed in headless Godot 4.7.2. [Detailed F3 contracts](FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](../README.md#f3-world-state-and-development-marker)
+The checks below apply to separately authorized implementation work. Engine execution, including headless tests, requires explicit owner authorization. F1 and F2 are accepted and merged in PRs #32 and #34. PR #35 approved F3, and PR #36 merged its implementation. Owner manual runtime acceptance passed on the reviewed F3 implementation. The F3 and three combat fixtures passed on the feature branch in headless Godot 4.7.2. [Detailed F3 contracts](FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](../README.md#f3-world-state-and-development-marker)
 
 ## F1 — Permanent game entry and session lifecycle
 
@@ -42,8 +42,10 @@ F2-A and F2-B place one player outside the session's active location and keep en
 
 ## F4 — Starting world, home base, interaction and travel
 
+The owner approved F4-A through F4-G. Implementation and runtime verification are pending separate authorization. [Playable world and travel specification](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md)
+
 - **Dependencies.** F1–F3 for location ownership, persistent player and registered world objects.
-- **Deliver.** A small handcrafted region, separate home-base shell with reserved functional areas, shared interaction targeting and paired arrival anchors. Defer disk restore to F5, working storage to F7 and mining to F8. Exclude encounters, production and finished artwork.
+- **Deliver.** A small handcrafted region, separate expandable home-base zone with reserved functional areas, shared interaction targeting and paired arrival anchors. Defer disk restore to F5, working storage to F7 and mining to F8. Exclude encounters, production and finished artwork.
 - **Static or automated checks.** Check both ends of each passage, unique location/object IDs and resolvable destinations. Trace location replacement to verify that it retains the player.
 - **Owner runtime acceptance.** Explore the region, use the passage home and travel back. Each direction arrives at its paired safe anchor. Repeat the trip and inspect player identity and location ownership across the swaps. Each interaction fires once.
 - **Regression.** Unloaded location records survive both trips. Movement, aiming and collision work after arrival. The arena remains accessible directly.

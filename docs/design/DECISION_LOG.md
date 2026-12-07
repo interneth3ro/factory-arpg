@@ -429,6 +429,18 @@ These approvals define the permanent game foundation. CF15–CF16 settle the ini
 | F3-D | Option B — Versioned Envelope and Independently Versioned Typed Records | Encode scoped identities, types, versions and persistent values. Validate the entire candidate before adoption. Failed decode preserves valid state. [Serialization contract](FOUNDATION_F3_WORLD_STATE.md#f3-d--versioned-envelope-and-independently-versioned-typed-records) |
 | F3-E | Option B — Visible Development-Only Persistent State Marker | An inspectable placeholder marker demonstrates registration, mutation, preservation through unload, restoration on rebind and fresh-session isolation. [Marker exercise](FOUNDATION_F3_WORLD_STATE.md#f3-e--visible-development-only-persistent-state-marker) |
 
+## Foundation F4 decisions
+
+| ID | Owner-approved selection | Scope |
+| --- | --- | --- |
+| F4-A | Option B — Authored Location Catalog with Shared Location Contract | The session resolves authored IDs and owns replacement. Locations expose narrow contracts and have no direct scene or lifecycle dependencies on one another. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-a--location-catalog-and-contract) |
+| F4-B | Option B — Small Interconnected Exploration Region | The initial handcrafted region is the first developed portion of the owner's larger Expanded Opening Territory vision. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-b--starting-region) |
+| F4-C | Option B — Expandable Reclamation Zone | Author an expandable home-base zone with facilities, structures and open grounds. Keep routine services convenient as it grows toward a large industrial reclamation complex. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-c--home-base-zone) |
+| F4-D | Option B — Shared Targeting with Self-Contained Interactables | A fresh E press dispatches one eligible active-location action. The object owns its specialized behavior. LMB remains with the active combat style or tool. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-d--interaction-targeting-and-input) |
+| F4-E | Option B — Explicit Destination and Arrival-Anchor Identities | Pair passages by destination and local anchor ID. Validate the full player shape and allow future saved-position placement independently of entrances. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-e--paired-passages-and-safe-arrival) |
+| F4-F | Option B — Prepare, Validate and Commit | Stage an isolated candidate. Register after all other expected fallible checks. Preserve the outgoing world on rejection and retain player and session state on success. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-f--transition-lifecycle) |
+| F4-G | Option B — Integrated Development Diagnostics and Deterministic Fixtures | Verify independent debug markers through normal travel, a context-owned F3 overlay and a production-contract fixture. Preserve the four existing fixture groups. [Contract](FOUNDATION_F4_PLAYABLE_WORLD_AND_TRAVEL.md#f4-g--development-diagnostics-and-persistence-through-travel) |
+
 ## Recording future decisions
 
 Append decisions in approval order with a stable ID, descriptive title, approved selection, brief summary, and a link to the authoritative specification. Record dates only when supplied. When a decision changes, retain the earlier entry and link it to the approved replacement.

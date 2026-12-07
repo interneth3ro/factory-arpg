@@ -1,6 +1,6 @@
 # Foundation F3 — World State, Object Identity and Serialization Contracts
 
-**Status.** The owner approved F3-A through F3-E in PR #35 and subsequently authorized the implementation branch. Owner manual runtime acceptance passed on the reviewed implementation. The F3 and three combat fixtures passed on the feature branch. F1 and F2 are complete. The milestone plan governs scope and acceptance. [Implementation and controls](../README.md#f3-world-state-and-development-marker) · [F1–F10 plan](CORE_GAME_FOUNDATION_IMPLEMENTATION.md) · [Foundation architecture](CORE_GAME_FOUNDATION_ARCHITECTURE.md) · [Decision log](DECISION_LOG.md#foundation-f3-decisions)
+**Status.** The owner approved F3-A through F3-E in PR #35 and merged their implementation in PR #36. Owner manual runtime acceptance passed on the reviewed implementation. The F3 and three combat fixtures passed on the feature branch. F1 and F2 are complete. The milestone plan governs scope and acceptance. [Implementation and controls](../README.md#f3-world-state-and-development-marker) · [F1–F10 plan](CORE_GAME_FOUNDATION_IMPLEMENTATION.md) · [Foundation architecture](CORE_GAME_FOUNDATION_ARCHITECTURE.md) · [Decision log](DECISION_LOG.md#foundation-f3-decisions)
 
 ## Session boundary inherited from F1 and F2
 

@@ -38,3 +38,31 @@ theme_override_font_sizes/font_size = 28
 text = "YOU DIED"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Development" type="VBoxContainer" parent="SessionHUD"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -84.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Record" type="Label" parent="SessionHUD/Development"]
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="SessionHUD/Development"]
+mouse_filter = 2
+
+[node name="Increment" type="Button" parent="SessionHUD/Development/Buttons"]
+focus_mode = 0
+mouse_filter = 0
+text = "Increment Marker"
+
+[node name="Toggle" type="Button" parent="SessionHUD/Development/Buttons"]
+focus_mode = 0
+mouse_filter = 0
+text = "Unload Placeholder"
+
+[connection signal="pressed" from="SessionHUD/Development/Buttons/Increment" to="." method="_increment_marker"]
+[connection signal="pressed" from="SessionHUD/Development/Buttons/Toggle" to="." method="_toggle_placeholder"]

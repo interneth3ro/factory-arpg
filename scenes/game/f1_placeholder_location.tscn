@@ -1,6 +1,12 @@
 [gd_scene format=3]
 
-[node name="F1PlaceholderLocation" type="Node2D"]
+[ext_resource type="Script" path="res://scenes/game/f1_placeholder_location.gd" id="1_location"]
+[ext_resource type="Script" path="res://scenes/game/world_state/state_marker.gd" id="2_marker"]
+
+[node name="F1PlaceholderLocation" type="Node2D" node_paths=PackedStringArray("marker")]
+script = ExtResource("1_location")
+location_id = "f1_placeholder"
+marker = NodePath("StateMarker")
 
 [node name="Backdrop" type="CanvasLayer" parent="."]
 layer = -1
@@ -21,3 +27,14 @@ theme_override_font_sizes/font_size = 28
 text = "F1 placeholder location"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StateMarker" type="Label" parent="."]
+offset_left = -180.0
+offset_top = 25.0
+offset_right = 180.0
+mouse_filter = 2
+horizontal_alignment = 1
+modulate = Color(0.65, 0.94, 0.85, 1)
+script = ExtResource("2_marker")
+object_id = "marker"
+initial_count = 0

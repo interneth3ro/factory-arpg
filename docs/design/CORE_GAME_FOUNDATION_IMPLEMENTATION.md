@@ -12,7 +12,7 @@
 
 **CF30.** Permanent production begins with F1 after the completed combat foundation. Integrated factory gameplay follows F10, then a representative vertical slice and game expansion. This supersedes the earlier separate integrated-loop prototype prerequisite. [Development roadmap](../DEVELOPMENT_ROADMAP.md#3-roadmap-at-a-glance)
 
-The checks below apply to separately authorized implementation work. Engine execution, including headless tests, requires explicit owner authorization. F1 and F2 are accepted and merged in PRs #32 and #34. The F3 implementation branch follows the specification merged in PR #35 and has an owner-reported runtime acceptance PASS. Pre-merge verification tracks revision and fixture evidence. [Detailed F3 contracts](FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](../README.md#f3-world-state-and-development-marker)
+The checks below apply to separately authorized implementation work. Engine execution, including headless tests, requires explicit owner authorization. F1 and F2 are accepted and merged in PRs #32 and #34. The F3 implementation branch follows the specification merged in PR #35 and has an owner-reported manual runtime acceptance PASS. The four deterministic fixtures remain outstanding. [Detailed F3 contracts](FOUNDATION_F3_WORLD_STATE.md) · [Implementation and controls](../README.md#f3-world-state-and-development-marker)
 
 ## F1 — Permanent game entry and session lifecycle
 

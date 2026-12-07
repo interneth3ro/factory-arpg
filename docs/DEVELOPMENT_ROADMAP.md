@@ -157,7 +157,7 @@ PR #31 established CF1–CF31. The owner accepted the F1 permanent entry and ses
 
 F2 is complete. PR #34 delivered the shared combat-capable player and context-owned HUDs in the permanent session and standalone arena. Independent static review and owner runtime acceptance passed at `ba9f5b6f4586a3e323e48676442062d93a226ca8` before merge. [F2 specification](design/FOUNDATION_F2_SHARED_PLAYER.md)
 
-F3 is in implementation review. PR #35 approved F3-A through F3-E. The feature branch implements the world registry and placeholder demonstration. Engine validation, owner runtime acceptance and merge are pending. [F3 implementation and controls](README.md#f3-world-state-and-development-marker) · [F3 specification](design/FOUNDATION_F3_WORLD_STATE.md) · [F1–F10 plan](design/CORE_GAME_FOUNDATION_IMPLEMENTATION.md)
+F3 is in pre-merge verification. PR #35 approved F3-A through F3-E. The feature branch implements the world registry and placeholder demonstration. The owner reports runtime acceptance passed. Confirmation of the tested revision and fixture results is pending. [F3 implementation and controls](README.md#f3-world-state-and-development-marker) · [F3 specification](design/FOUNDATION_F3_WORLD_STATE.md) · [F1–F10 plan](design/CORE_GAME_FOUNDATION_IMPLEMENTATION.md)
 
 ## 12. Roadmap maintenance
 
